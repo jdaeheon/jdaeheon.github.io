@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Daeheon Jeong, Applied Scientist at SkillBench and Visiting Researcher at KAIST">
+    <meta name="robots" content="noindex, nofollow, nocache">
+    <meta name="googlebot" content="noindex, nofollow, noimageindex, max-video-preview:-1, max-image-preview:none, max-snippet:-1">
+    <title>Daeheon Jeong</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/icon.png" type="image/png" sizes="400x400">
+    <link rel="preload" href="/fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    
+  </head>
+  <body>
+    <main class="page">
+      <img src="/thumbnail.png" class="hidden-thumbnail" alt="">
+      
+      <article class="project">
+        <a class="text-link" href="/">Back</a>
+        <header class="project-header">
+          <h1 class="project-title">Teleoperation Interface for Robotic Vehicle</h1>
+          <p class="project-description">An interface research for autonomous robot teleoperation with focus on positional uncertainty</p>
+        </header>
+        <div class="markdown"><p><img src="/images/projects/robot-teleoperation/overall.gif" alt="The overview of the interface with point cloud viewer" width="960" height="520"></p>
+<h3>A Robot Position Visualization Interface</h3>
+<p>Uviz is a robot positional awareness (<em>localization</em>) visualization interface for monitoring the autonomous robot in teleoperation settings. The primary role is to let the researcher correctly understand how the robot is currently perceiving its position regarding the situational context. Therefore, the main challenge was to visualize multiple estimations at once involving heterogeneous data.</p>
+<p>Specifically, Uviz addresses two main conceptual functions in implementation. (1) A versatile interface that can accommodate both real-time abstract monitoring and post-experiment in-depth analysis. (2) A cost-effective visualization that can augment the researcher's perception with limited data considering the network constraint of the remote operation setting.</p>
+<p><img src="/images/projects/robot-teleoperation/grid.gif" alt="An example image of how interface modularization perform" width="960" height="520"></p>
+<p>In response to (1), Uviz adopts interface modularization. Uviz modules (windows) are easily added and removed by the researcher's monitoring needs with its componentized ROS(Robot Operating System) subscription service in the Python backend. For (2), Uviz reflects the effective visualization metaphor. These metaphors aim to augment the situational perception of the researcher with a minimal set of information.</p>
+<br>
+<h3>Interface Modularization</h3>
+<p>The close-up view of the interface shows how Uviz shows different types of information simultaneously through modularization. The large panel on the left shows the visualization of the robot lidar. The three panels on the right show how the robot understands its current position in terms of optimization, spatial uncertainty, and orientation. Each colored dot in the panels represents the estimates of predictive models. These panels can freely be moved, deleted, and resized.</p>
+<p><img src="/images/projects/robot-teleoperation/1.jpeg" alt="The overview of the interface with point cloud viewer" width="1280" height="694"></p>
+<p>The idea of interface modularization has been prevalent in autonomous car research.
+Yet, the distinctive feature of Uviz is that it implements the concept through <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API">drag-and-drop API</a>, leveraging the browser's native animation.
+Based on the API, Uviz supports interactive animations such as drag-and-drop and overlap-to-remove for each module window.</p>
+<br>
+<h3>Combining Visualization Techniques</h3>
+<p>In response to various research needs, Uviz implemented multiple visualization modules. These include line charts, radar, heat maps, geographical maps, and other novel techniques. Each specializes in revealing the multi-variate positional estimate and situational context in numeric values. To implement each idea, Uviz combines Canvas, SVG, and MediaStream (WebRTC) to achieve each visualization method. Additionally, Uviz utilizes the D3.js interpolation to provide a smooth animation experience.</p>
+<p><img src="/images/projects/robot-teleoperation/2.jpeg" alt="A screenshot with modules in each block" width="1280" height="694"></p>
+<br>
+<h3>Pointcloud Calibration</h3>
+<p>Additionally, Uviz supports a lidar-based position calibration. It overlaps two point clouds to let the researcher measure the deviation of the robot's positional estimation from the ground truth. One represents the live lidar-scanned point cloud while the other reveals the indexed point cloud based on the currently estimated robot position.</p>
+<!-- ![A point cloud sensor calibration](/images/projects/robot-teleoperation/3.jpeg) -->
+<p><img src="/images/projects/robot-teleoperation/adjust.gif" alt="A point cloud sensor calibration" width="960" height="520"></p>
+<p>By comparing two point clouds, the researcher can accurately estimate the size of the estimation error. To assist in accurate decision-making, Uviz illustrates the error size by a color gradient to help the researcher. In interface, the pink indicates an increase in deviation and cyan indicates the increasing proximity between the two.</p>
+<p><img src="/images/projects/robot-teleoperation/4.jpeg" alt="A point cloud sensor calibration, in orthographic camera" width="1280" height="694"></p>
+<p>Addtionally, to increase the precision, Uviz implements an orthgraphic camera that synchronizes the 6-dof camera movement with a perspective camera. A researcher can measure the difference accurately without distortion. Also, it implements a custom shader to differentiate each point shape and color between point clouds for easier identification of the deviation.</p>
+<br>
+<!-- ### Deployment
+
+Uviz was officially integrated as the robot's positional uncertainty monitoring module for the project described in the video.
+
+<iframe width="100%" height="400" src="https://www.youtube.com/embed/VUA8uCPbid4?si=LuZ3STM_L2tZCIoD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe> --></div>
+      </article>
+    
+    </main>
+  </body>
+</html>
